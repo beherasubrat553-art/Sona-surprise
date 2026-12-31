@@ -1,0 +1,232 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Sona ❤️</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Georgia, serif;
+  color: white;
+  text-align: center;
+  background: radial-gradient(circle at top, #70205f, #210d35 75%);
+  overflow-x: hidden;
+  padding: 25px 15px;
+}
+
+h1 {
+  color: #ffd4e8;
+  font-size: 32px;
+  margin-top: 25px;
+}
+
+h2 {
+  color: #ff9acb;
+}
+
+.subtitle {
+  color: #ffe0ed;
+  font-style: italic;
+}
+
+.container {
+  max-width: 430px;
+  margin: 35px auto;
+}
+
+.envelope {
+  position: relative;
+  width: 270px;
+  height: 175px;
+  margin: 75px auto 35px;
+  background: #ff9cbe;
+  border-radius: 8px;
+  box-shadow: 0 0 35px #ff70b5;
+  cursor: pointer;
+}
+
+.envelope::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 135px solid transparent;
+  border-right: 135px solid transparent;
+  border-top: 100px solid #ffcae0;
+  transform-origin: top;
+  transition: transform 0.8s;
+  z-index: 3;
+}
+
+.envelope.open::before {
+  transform: rotateX(180deg);
+}
+
+.seal {
+  position: absolute;
+  z-index: 4;
+  top: 65px;
+  left: 110px;
+  font-size: 45px;
+  transition: 0.5s;
+}
+
+.envelope.open .seal {
+  opacity: 0;
+}
+
+.letter {
+  display: none;
+  background: #fff1e9;
+  color: #84304f;
+  border-radius: 18px;
+  padding: 25px 20px;
+  line-height: 1.8;
+  box-shadow: 0 0 25px #ff8bbd;
+  animation: appear 1s ease;
+  margin-top: 25px;
+}
+
+.letter h2 {
+  color: #c52e70;
+}
+
+.letter.show {
+  display: block;
+}
+
+button {
+  border: none;
+  padding: 15px 25px;
+  border-radius: 30px;
+  background: linear-gradient(90deg, #ff438e, #ff83b6);
+  color: white;
+  font-size: 16px;
+  font-weight: bold;
+  box-shadow: 0 0 20px #ff5caa;
+  cursor: pointer;
+}
+
+button:active {
+  transform: scale(0.95);
+}
+
+.signature {
+  color: #d52e79;
+  font-weight: bold;
+  margin-top: 25px;
+}
+
+.heart {
+  position: fixed;
+  bottom: -30px;
+  font-size: 20px;
+  animation: float 7s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1>✨ Happy New Year 2027 ✨</h1>
+
+<h2>For My Sona ❤️</h2>
+
+<p class="subtitle">A little surprise made just for you...</p>
+
+<div class="container">
+
+  <div class="envelope" id="envelope" onclick="openLetter()">
+    <div class="seal">❤️</div>
+  </div>
+
+  <p>💌 Tap the envelope to open your surprise</p>
+
+  <button onclick="openLetter()">
+    Open My Love Letter ❤️
+  </button>
+
+  <div class="letter" id="letter">
+
+    <h2>My Dearest Sona ❤️</h2>
+
+    <p>
+      As we welcome 2027, I want you to know
+      how special you are to me.
+    </p>
+
+    <p>
+      Your smile makes my days brighter,
+      and your presence makes my world beautiful.
+    </p>
+
+    <p>
+      I wish this new year brings you happiness,
+      beautiful memories, and endless smiles.
+    </p>
+
+    <p>
+      No matter what this year brings,
+      I hope we keep creating beautiful memories together.
+    </p>
+
+    <h2>Happy New Year, My Love! 💗</h2>
+
+    <div class="signature">
+      Forever with love,<br>
+      Subrat ❤️
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+function openLetter() {
+  document.getElementById("envelope").classList.add("open");
+  document.getElementById("letter").classList.add("show");
+}
+
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.animationDuration = (4 + Math.random() * 4) + "s";
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 700);
+</script>
+
+</body>
+</html>
